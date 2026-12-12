@@ -15,6 +15,7 @@ This repository serves as a central hub for all the project components, providin
 ## Requirements
 
 - `ncurses`
+- `zlib` (including development headers when building from source)
 - `make` (build only)
 - `autotools` (build from source only, not needed in distribution packages) on Debian, Ubuntu, Arch
 - `autoconf`, `automake`, `libtool` (build from source only, not needed in distribution packages) on Fedora
@@ -65,6 +66,9 @@ izumi path/to/file
 ```sh
 make run ARGS=path/to/file
 ```
+
+Gzip-compressed Kanata traces also open directly. For example, run
+`izumi run.kanata.gz` or enter `:attach fpu.kanata.gz` in the visualizer.
 
 > [!IMPORTANT]
 > If sanitizers are enabled, an `AddressSanitizer:DEADLYSIGNAL` error can be raised randomly when starting the program. Just kill the program and try again. If it persists, please report it.

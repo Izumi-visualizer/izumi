@@ -4,8 +4,11 @@
 , pkgconf
 , gnumake
 , ncurses
+, gettext
+, python3
 , perl
 , doxygen
+, zlib
 }:
 
 stdenv.mkDerivation rec {
@@ -18,12 +21,15 @@ stdenv.mkDerivation rec {
     autoreconfHook
     gnumake
     pkgconf
+    gettext
+    python3
     perl
     doxygen
   ];
 
   buildInputs = [
     ncurses
+    zlib
   ];
   
   postPatch = ''
